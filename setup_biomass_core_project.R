@@ -56,14 +56,28 @@ out <- SpaDES.project::setupProject(
   modules = c(
     "PredictiveEcology/Biomass_speciesData@main",
     "PredictiveEcology/Biomass_borealDataPrep@main",
-    "PredictiveEcology/Biomass_core@main"
+    "PredictiveEcology/Biomass_core@main",
+    # Run the local forest classifier alongside the biomass modules.
+    "WB_HartJohnstoneForestClasses"
   ),
   params = list(
     .globals = list(
       sppEquivCol = 'LandR'
+    ),
+    Biomass_speciesData = list(
+      # Skip species-data plots during the longer simulation.
+      .plots = "none"
+    ),
+    WB_HartJohnstoneForestClasses = list(
+      # Use the six-class scheme without requiring a drainage map.
+      useDrainage = FALSE,
+      # Save the initial classification, then another map every ten years.
+      .saveInitialTime = 0,
+      .saveInterval = 10
     )
   ),
-  times = list(start = 0, end = 10),
+  # Follow forest-class changes over a full century.
+  times = list(start = 0, end = 100),
   options = list(
     repos = repo,
     # Keep original authenticated SCANFI access in the setup-managed options too.
