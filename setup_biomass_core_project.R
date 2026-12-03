@@ -18,6 +18,10 @@ repo <- c(
 
 project_library <- file.path(project_root, "packages", "4.5")
 
+# Keep SCANFI's original Google Drive URLs, including when LandR is already loaded.
+# Restricted files use the Google account authenticated through googledrive.
+options(LandR.scanfiMirror = FALSE, reproducible.urlRemap = NULL)
+
 # Install setup package if missing.
 if (!requireNamespace("SpaDES.project", quietly = TRUE)) {
   install.packages("SpaDES.project", repos = repo, lib = project_library)
@@ -62,6 +66,9 @@ out <- SpaDES.project::setupProject(
   times = list(start = 0, end = 10),
   options = list(
     repos = repo,
+    # Keep original authenticated SCANFI access in the setup-managed options too.
+    LandR.scanfiMirror = FALSE,
+    reproducible.urlRemap = NULL,
     # Force package resolution from configured repos instead of GitHub remotes.
     Require.noRemotes = TRUE
   ),
